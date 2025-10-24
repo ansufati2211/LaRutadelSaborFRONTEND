@@ -1,0 +1,450 @@
+:root{
+    --color-principal: #ffc640;
+    --color-secundario: #ff7f00;
+    --color-terciario: #c1440e;
+}
+
+html{
+    box-sizing: border-box;
+    font-size: 62.5%; /*Importante*/
+}
+
+*, *:before, *:after{
+    box-sizing: inherit;
+}
+
+body{
+    font-family: cursive;
+    font-size: 1.6rem;
+    line-height: 2;
+    margin: 0; /* Elimina márgenes del body */
+    background-color: #333;
+}
+
+/*Global*/
+.contenedor{
+    max-width: 140rem;
+    width: 90%;
+    margin: 0 auto;
+    overflow: hidden;
+    padding: 1rem;
+}
+
+a{
+    text-decoration: none;
+}
+
+h1, h2, h3, h4 {
+    font-family: cursive !important;
+}
+
+h1{font-size: 4.8rem  !important;}
+h2{font-size: 3.4rem  !important;} 
+
+img{
+    max-width: 100%;
+}
+
+/* Utilidades */
+.no-margin{
+    margin: 0 !important;
+}
+
+/* Header */
+.header{
+    position: sticky; /* Fija el header en la parte superior */
+    top: 0; 
+    left: 0;
+    z-index: 1000;
+    background-color: #00000067;
+    height: 12rem;
+}
+
+.barra {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navegacion{
+    display: flex;
+    justify-content: flex-start;
+    gap: 3rem;
+}
+
+.navegacion p {
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.8s ease;
+    &:hover{
+    color: var(--color-secundario);
+    }    
+}
+
+.navegacion_enlace{
+    display: block;
+    text-align: center;
+    font-size: 1.8rem;
+    color: white;
+}
+
+.logo{
+    flex: 1 1 100px;
+    align-items: center;
+}
+
+.responsive-logo{
+    width: 190px;
+    transition: transform 0.3s ease;
+}
+
+.responsive-logo:hover {
+  transform: scale(1.1);
+}
+
+/* Botones de Inicio de sesion */
+#botones-autenticacion {
+  margin-left:2rem;
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+/* Estilos para los botones de administrador */
+.admin-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #000;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 15px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.8s ease, transform 0.8s ease, box-shadow 0.3s ease;
+    &:hover{
+    background-color: var(--color-secundario);
+    color: rgb(255, 255, 255);
+    transform: scale(1.05);
+  }
+}
+
+.admin-btn i {
+  font-size: 1.2em;
+}
+
+/* Vínculos (botones de Iniciar Sesión y Carrito) */
+.registro a, .carrito a {
+  display: flex;
+  background-color: #000;
+  padding: 1rem 1.6rem;
+  border-radius: 1.5rem;
+  transition: background-color 0.8s ease, transform 0.8s ease, box-shadow 0.3s ease;
+  &:hover{
+    background-color: var(--color-secundario);
+    color: rgb(255, 255, 255);
+    transform: scale(1.05);
+  }
+}
+
+.registro img, .carrito img {
+  width: 2.5rem;
+  height: 2.5rem;
+  filter: brightness(0) invert(1);
+}
+
+/*BOTON CARRITO*/
+.seccion-carrito {
+  font-family: cursive;
+  width: 100%;
+  min-height: 60rem;
+  padding: 3rem;
+  background-color: var(--color-secundario);
+}
+
+.seccion-carrito h2 {
+  text-align: start;
+  margin: 0 1rem;
+  color: var(--color-secundario);
+}
+
+.carrito-contenedor {
+  background-color: #fff;
+  color: #000;
+  border-radius: 2rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  column-gap: 2rem;
+  margin-top: 2rem;
+}
+
+.carrito-grid{
+  grid-column: 1/2;
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.quantity-control {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.quantity-control label {
+  font-size: 1.6rem;
+  color: #000;
+}
+
+.qty-control {
+  background-color: #a1a1a193;
+  color: #000;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius:100%;
+  cursor: pointer;
+  font-size: 1.8rem;
+  transition: background-color 0.3s ease, color 0.3s ease, border 0.3s ease;
+  &:hover{
+    background-color: #83828293;
+  color: #fff;
+  }
+}
+
+.input-text.qty {
+  width: 4.2rem;
+  padding: 0.5rem;
+  border: none;
+  border-radius: 0.5rem;
+  text-align: center;
+  font-size: 1.7rem;
+/* Ocultar las flechas en todos los navegadores */
+  -webkit-appearance: none;
+  -moz-appearance: textfield;
+  appearance: none;
+}
+
+.input-text.qty::-webkit-inner-spin-button,
+.input-text.qty::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.item {
+  display: flex;
+  gap: 1.2rem;
+  border-radius: 2rem;
+  padding: 1rem;
+  align-items: center;
+  box-shadow: 8px 8px 10px rgba(0, 0, 0, 0.09);
+}
+
+.item img {
+  width: 200px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.item-info {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  gap: 5rem;
+}
+
+.item-info h3 {
+  margin: 0;
+  font-size: 1.7rem;
+  color: #111;
+}
+
+.item-info p {
+  margin: 0;
+  font-size: 1.7rem;
+  color: #000000;
+  margin-right: 2rem;
+}
+
+/*BOTON CARRITO: Contenedor boton eliminar*/
+.eliminar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--color-secundario);
+  color: #000;
+  border: none;
+  width: 10rem;
+  padding: 1rem;
+  border-radius: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  &:hover {
+    background-color: #000;
+    color: var(--color-secundario);
+    border: solid 2px var(--color-secundario);
+
+    img {
+      filter: brightness(0) invert(49%) sepia(84%) saturate(1911%) hue-rotate(1deg) brightness(103%) contrast(101%); 
+    }
+  }
+}
+
+.eliminar img {
+  width: 2rem;
+  height: 2rem;
+  transition: filter 0.3s ease;
+}
+
+/*BOTON CARRITO: Contenedor resumen (Seguir Comprando y Ir a pagar)*/
+.resumen {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid #eee;
+  padding-top: 1rem;
+  gap: 2rem;
+  align-items: center;
+  text-align: center;
+}
+
+.resumen h3{
+  font-size: 1.7rem;
+  margin: 0;
+}
+
+.resumen-botones {
+  display: flex;
+  flex-direction: column;
+  gap:1.5rem;
+  width: 100%;
+  max-width: 40rem;
+  justify-content: center;
+}
+
+.resumen-botones .btn-comprar,
+.resumen-botones .btn-seguir {
+  font-family: cursive;
+  padding: 1rem;
+  border-radius: 2rem;
+  background-color: var(--color-secundario);
+  color: #000;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  &:hover{
+    background-color: #020202;
+    color: var(--color-secundario);
+    border: solid 2px var(--color-secundario);
+  }
+}
+
+/*OCULTA EL BOTON DE NAVEGACION INTERNA*/
+.bottom-nav {
+  display: none;
+}
+
+/* Footer */
+footer {
+  padding: 20px;
+  background-color: #282727;
+  color: white;
+  font-family: cursive;
+}
+
+.footer-linea {
+  border: none;
+  border-top: 1px solid white;
+  width: 100%;
+  margin: 2rem auto;
+}
+
+.footer-copy {
+  text-align: center;
+}
+
+.footer-redes {
+    display: flex;
+    justify-content: center;
+}
+
+.footer-redes a img {
+    width: 40px;
+    margin: 0 20px;
+    &:hover{
+        transform: scale(1.2);
+    transition: transform 0.3s ease, filter 0.3s ease;
+    filter: invert(40%) sepia(98%) saturate(7499%) hue-rotate(202deg) brightness(97%) contrast(101%);
+    }
+}
+
+.footer-redes a img.instagram:hover {
+    filter: invert(18%) sepia(100%) saturate(7500%) hue-rotate(270deg) brightness(90%) contrast(110%);
+}
+
+.footer-redes a img.tiktok:hover {
+    filter: invert(1);
+}
+
+@keyframes explode {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    70% {
+        transform: scale(9.5);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(0);
+        opacity: 0;
+    }
+}
+
+/* Clase que activamos con JS */
+.social-explode {
+    animation: explode 0.6s ease forwards;
+}
+
+.bottom-nav {
+  display: none;
+}
+@media (max-width: 768px) {
+.bottom-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    padding: 1rem;
+    left: 0;
+    width: 100%;
+    height: 7rem;
+    background-color: #ffffff;
+    justify-content: space-around;
+  }
+
+  .bottom-nav a {
+    text-decoration: none;
+    color: #000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: color 0.3s ease;
+    &:hover{color: #ea613e;}
+  }
+
+  .bottom-nav p {
+    margin: 0;
+    font-size: 12px;
+  }
+
+  .bottom-nav a span img {
+  width: 15px; 
+  height: 15px;
+  object-fit: contain;
+  }
+}

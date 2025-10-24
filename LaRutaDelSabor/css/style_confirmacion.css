@@ -1,0 +1,146 @@
+:root {
+    --color-principal: #ffc640; 
+    --color-secundario: #ff7f00; 
+    --color-terciario: #c1440e; 
+}
+
+html {
+    box-sizing: border-box;
+    font-size: 62.5%; 
+}
+
+*, *:before, *:after {
+    box-sizing: inherit;
+}
+
+body {
+    font-family: cursive;
+    font-size: 1.6rem;
+    line-height: 2;
+    margin: 0;
+    background-color: var(--color-secundario); 
+}
+
+/* Contenedor principal de la página de confirmación */
+.contenedor-pedido {
+    width: 100%;
+    max-width: 1140px; 
+    margin: 4rem auto ;
+    padding: 2rem 5rem;
+    border-radius: 2rem;
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175);
+    background-color: #fff;
+}
+
+.texto-confirmado{
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+/* Texto centrado horizontalmente */
+.texto-centrado {
+    text-align: center;
+    font-size: 3.8rem;
+}
+
+.texto-centrado2 {
+   margin-top: -5rem;
+    text-align: center;
+    font-size: 2.8rem;
+}
+
+/* Contenedor de la cuadrícula para tarjetas y totales */
+.contenedor-cuadricula {
+    display: grid;
+    grid-template-columns: 2fr 1fr; 
+    gap: 2rem; 
+
+}
+
+/* Fila para la cuadrícula del resumen del pedido */
+.fila-pedido {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+/* Estilo para columnas generadas dinámicamente */
+.columna-pedido {
+    flex: 1 1 30.30%; 
+    box-sizing: border-box;
+}
+
+.cards-info{
+    font-size: 1.8rem;
+    font-family: cursive;
+    color: #000;
+    line-height: 1.5;
+}
+
+/* Estilo para la tarjeta de cada ítem del pedido */
+.tarjeta-pedido {
+    background-color: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.125);
+    border-radius: 2rem;
+    height: 100%; 
+    border-top: var(--color-secundario) 2rem solid;
+    border-bottom: var(--color-principal) 3rem solid;
+}
+
+/* Contenido de la tarjeta */
+.cuerpo-tarjeta {
+    padding: 1.25rem;
+    text-align: center; 
+}
+
+/* Título de la tarjeta (nombre del ítem) */
+.titulo-tarjeta {
+    font-size: 1.8rem;
+    font-family: cursive;
+    margin-bottom: 0.75rem;
+    color: var(--color-secundario);
+}
+
+/* Texto de la tarjeta (detalles del ítem) */
+.texto-tarjeta {
+    text-align: start;
+    font-size: 1.4rem;
+    font-family: cursive;
+    margin-bottom: 0.5rem;
+    line-height: 1;
+    color: #000;
+}
+
+/* Imagen de producto */
+.carrito-img {
+  width:100%;
+  height: 250px; /* Fija una altura consistente */
+  object-fit: cover; /* Rellena el área sin deformar, recortando si es necesario */
+  padding: 10px;
+  background-color: #ffffff;
+  border-radius: 50px;
+  display: block;
+}
+
+
+/* Botones */
+.boton-confirmar{
+  font-size: 1.6rem;
+  font-family: cursive;
+  background-color: var(--color-secundario);
+  color: #fff;
+  padding: 1rem;
+  width: 100%;
+  font-weight: bold;
+  border: none;
+  border-radius: 2rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+  &:hover{
+    background-color:#000;
+    color: var(--color-secundario);
+    border: solid 1px var(--color-secundario);
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+}
